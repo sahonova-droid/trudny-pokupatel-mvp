@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Попробуйте сами: «Дороговато. Пойду подумаю» — тренажёр «Трудный покупатель»</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --text: #1F2A44;
+    --accent: #0F766E;
+    --accent-soft: #E0F2F1;
+    --buyer: #ECEEF2;
+    --muted: #5B6478;
+    --line: #E6E1D8;
+    --miss: #9F1D1D;
+    --radius: 14px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2 { line-height: 1.2; margin: 0 0 .6em; }
+  h1 { font-size: 26px; letter-spacing: -.01em; }
+  h2 { font-size: 22px; }
+  p { margin: 0 0 1em; }
+
+  .container { max-width: 560px; margin: 0 auto; padding: 24px 20px 40px; }
+
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .disclaimer {
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 26px;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn:hover { background: #0B5D57; border-color: #0B5D57; }
+  .btn--ghost { background: transparent; color: var(--accent); }
+  .btn--ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .btn:focus-visible, .answer:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+  .phone { margin-bottom: 20px; }
+  @media (min-width: 768px) {
+    .phone {
+      position: relative;
+      width: 400px;
+      margin: 0 auto 28px;
+      padding: 44px 16px 28px;
+      background: var(--bg);
+      border: 11px solid var(--text);
+      border-radius: 40px;
+      box-shadow: 0 12px 32px rgba(31, 42, 68, .12);
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 86px;
+      height: 20px;
+      margin-left: -43px;
+      border-radius: 999px;
+      background: var(--text);
+    }
+  }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 85%; margin: 0; padding: 10px 14px 12px; border-radius: 16px; font-size: 17px; }
+  .bubble__who { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .bubble--buyer { align-self: flex-start; background: var(--buyer); border-bottom-left-radius: 4px; }
+  .bubble--manager { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+  .bubble--manager .bubble__who { color: var(--accent); }
+  .chat__end { align-self: center; margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+  .bubble.is-new { opacity: 0; transform: translateY(8px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bubble { transition: opacity .4s ease, transform .4s ease; }
+  }
+
+  .answers { display: grid; gap: 10px; margin-top: 16px; }
+  .answers__hint { margin: 0; font-size: 14px; color: var(--muted); }
+  .answer {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+  }
+  .answer:hover { background: var(--accent-soft); }
+
+  .review { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; background: #fff; }
+  .review__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 14px; }
+  .review__row { display: grid; grid-template-columns: 1.6em 1fr; gap: 0 8px; }
+  .review__mark { font-weight: 700; }
+  .review__row--ok .review__mark { color: var(--accent); }
+  .review__row--miss .review__mark { color: var(--miss); }
+  .review__row--skip .review__mark { color: var(--muted); }
+  .review__letter { display: block; font-weight: 700; }
+  .review__text, .review__example { grid-column: 2; margin: 0; }
+  .review__example { margin-top: 4px; padding: 6px 10px; border-radius: 10px; background: var(--accent-soft); font-size: 16px; }
+  .review__score { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+  .review__status { margin: 0 0 6px; }
+  .review__caveat { margin: 0; color: var(--miss); font-size: 16px; }
+
+  .nojs { padding: 12px 14px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="container">
+  <p class="eyebrow">Тренажёр «Трудный покупатель»</p>
+  <p class="disclaimer">Учебный сценарий. Это пример, не готовое приложение и не настоящая оценка.</p>
+
+  <p class="nojs" id="nojs">Для примера нужен включённый JavaScript. <a href="https://sahonova-droid.github.io/trudny-pokupatel/">Вернуться на страницу тренажёра</a></p>
+
+  <section id="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">«Дороговато. Пойду подумаю»</h1>
+    <p>Вы менеджер салона. Покупатель выбрал матрас, дошёл до оформления и говорит…</p>
+    <p>В каждом ходу выберите один из трёх ответов. После разговора увидите разбор по стандарту ПУСК: присоединиться, уточнить, согласиться и назвать преимущество, корректировка.</p>
+    <button class="btn" type="button" id="start" hidden>Начать разговор</button>
+  </section>
+
+  <section id="talk" aria-label="Разговор" hidden>
+    <div class="phone">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="answers" id="answers" role="group" aria-label="Ваш ответ" hidden></div>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="review-title" hidden>
+    <div class="review">
+      <h2 id="review-title" tabindex="-1">Разбор</h2>
+      <ul class="review__list" id="review-list"></ul>
+      <p class="review__score" id="review-score"></p>
+      <p class="review__status" id="review-status"></p>
+      <p class="review__caveat" id="review-caveat" hidden></p>
+    </div>
+    <div class="actions" id="review-actions">
+      <button class="btn" type="button" id="restart">Пройти ещё раз</button>
+      <a class="btn" id="pilot" href="https://sahonova-droid.github.io/trudny-pokupatel/#pilot">Обсудить пилот</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------
+  // Сценарий. Каждый ответ отмечает буквы своего хода: true — засчитана,
+  // false — нет. miss — какой текст ✗ показать в разборе (ключ в TEXTS).
+  // ---------------------------------------------------------------
+  var SCENARIO = [
+    {
+      buyer: 'Дороговато. Пойду подумаю.',
+      answers: [
+        { text: 'Хорошо, определяйтесь. Вот мой номер, позвоните, когда решите. Буду рад.',
+          marks: { U: false }, miss: { U: 'left' },
+          reply: 'Спасибо, подумаю. До свидания.', end: 'lost' },
+        { text: 'Могу сделать скидку.',
+          marks: { U: false }, miss: { U: 'discount' },
+          reply: 'Скидка скидкой, но я всё равно не вижу, чем он лучше.' },
+        { text: 'У вас остались вопросы? Что-то конкретное смущает?',
+          marks: { U: true },
+          reply: 'Если честно, да. Не вижу, чем он лучше.' }
+      ]
+    },
+    {
+      buyer: 'Цена высокая, а у других производителей похожие матрасы дешевле.',
+      answers: [
+        { text: 'Понимаю, цена немаленькая. Но у других клей, быстро проседают.',
+          marks: { P: true, S: false }, miss: { S: 'critic' } },
+        { text: 'Понимаю, выбор непростой, и цена немаленькая. Наш матрас собирают вручную, и в нём зоны жёсткости: плечам и пояснице разная опора.',
+          marks: { P: true, S: true } },
+        { text: 'Это же премиум, он и должен стоить дороже.',
+          marks: { P: false, S: false }, miss: { S: 'premium' } }
+      ]
+    },
+    {
+      buyer: 'Мне всё равно надо подумать.',
+      answers: [
+        { text: 'Давайте про главное: матрас собран вручную и держит спину зонами жёсткости. Если смущает сумма сразу, можно рассрочку или частичную предоплату.',
+          marks: { K: true }, ok: { K: 'stay' },
+          reply: 'Рассрочка подойдёт. Давайте оформим.', end: 'stay' },
+        { text: 'Конечно, подумайте. Когда будете сравнивать, обратите внимание на ручную сборку и зоны жёсткости: у других производителей производство устроено иначе. Давайте запишу ваш номер и позвоню через пару дней, узнаю, как сходили.',
+          marks: { K: true }, ok: { K: 'compare' },
+          reply: 'Хорошо, записывайте. Сравню и решу.', end: 'compare' },
+        { text: 'Ладно, не буду давить, подумайте.',
+          marks: { K: false },
+          reply: 'Спасибо. До свидания.', end: 'gone' }
+      ]
+    }
+  ];
+
+  // ---------------------------------------------------------------
+  // Все тексты разбора в одном месте: правьте формулировки здесь.
+  // ---------------------------------------------------------------
+  var TEXTS = {
+    letters: {
+      P: { name: 'П — Присоединиться',
+           ok: 'Присоединились к клиенту: показали, что понимаете его сомнение.',
+           miss: 'Не присоединились: отмахнулись от сомнения клиента.',
+           example: 'Понимаю, выбор непростой, и цена немаленькая.' },
+      U: { name: 'У — Уточнить',
+           ok: 'Уточнили, что смущает клиента, и он сам назвал причину.',
+           miss: {
+             left: 'Не уточнили, что смущает: отпустили клиента подумать, и он ушёл.',
+             discount: 'Вы предложили скидку, но не выяснили, что смущает клиента.'
+           },
+           example: 'У вас остались вопросы? Что-то конкретное смущает?' },
+      S: { name: 'С — Согласиться и назвать преимущество',
+           ok: 'Согласились с клиентом и назвали преимущество: ручная сборка, зоны жёсткости.',
+           miss: {
+             critic: 'Вместо преимущества нашего матраса — слабости чужого. Говорите о своём товаре, а не критикуйте конкурента.',
+             premium: '«Премиум» не объясняет, за что клиент платит: преимущество не названо.'
+           },
+           late: 'В ходе 2 вы не назвали преимущество как надо, к нему вернулись только в конце.',
+           example: 'Понимаю, цена немаленькая. Наш матрас собирают вручную, и в нём зоны жёсткости под плечи и поясницу.' },
+      K: { name: 'К — Корректировка',
+           ok: {
+             stay: 'Мягко подвели к покупке: напомнили главное и предложили рассрочку или частичную предоплату.',
+             compare: 'Мягко подвели к решению: дали пункты для сравнения и взяли контакт.'
+           },
+           miss: 'Не подвели к решению: клиент ушёл без пунктов для сравнения и без контакта.',
+           example: 'Когда будете сравнивать, обратите внимание на ручную сборку и зоны жёсткости. Давайте запишу ваш номер и позвоню через пару дней.' }
+    },
+    order: ['P', 'U', 'S', 'K'],
+    skip: 'До этого разговор не дошёл: клиент ушёл после первой реплики.',
+    examplePrefix: 'Можно было так: ',
+    status: {
+      lost: 'Клиент ушёл, сделка потеряна.',
+      stay: 'Клиент остался и оформляет покупку.',
+      compare: 'Клиент ушёл с пунктами для сравнения, вы позвоните.',
+      gone: 'Клиент ушёл без пунктов для сравнения и без контакта.'
+    },
+    caveat: {
+      stay: 'Клиент остался, но стандарт ПУСК нарушен: в жизни так бывает, надёжно это не работает.',
+      compare: 'Клиент ушёл с пунктами, но стандарт ПУСК нарушен: в жизни так бывает, надёжно это не работает.'
+    },
+    score: function (n) { return n + ' из 4'; },
+    chatEnd: 'Разговор окончен',
+    hint: 'Выберите ответ',
+    buyer: 'Покупатель',
+    manager: 'Менеджер'
+  };
+
+  // ---------------------------------------------------------------
+  // Подсчёт: по выбранным ответам — строки разбора, итог, финал, оговорка.
+  // ---------------------------------------------------------------
+  function score(picked) {
+    var marks = {}, miss = {}, ok = {}, end = null;
+    picked.forEach(function (a) {
+      Object.keys(a.marks).forEach(function (k) { marks[k] = a.marks[k]; });
+      if (a.miss) Object.keys(a.miss).forEach(function (k) { miss[k] = a.miss[k]; });
+      if (a.ok) Object.keys(a.ok).forEach(function (k) { ok[k] = a.ok[k]; });
+      if (a.end) end = a.end;
+    });
+    var total = 0;
+    var rows = TEXTS.order.map(function (k) {
+      var t = TEXTS.letters[k];
+      if (!(k in marks)) return { name: t.name, state: 'skip', text: TEXTS.skip };
+      if (marks[k]) {
+        total++;
+        return { name: t.name, state: 'ok', text: typeof t.ok === 'string' ? t.ok : t.ok[ok[k]] };
+      }
+      var text = typeof t.miss === 'string' ? t.miss : t.miss[miss[k]];
+      if (k === 'S' && (end === 'stay' || end === 'compare')) text += ' ' + t.late;
+      return { name: t.name, state: 'miss', text: text, example: t.example };
+    });
+    return {
+      rows: rows,
+      total: total,
+      end: end,
+      caveat: total <= 2 && TEXTS.caveat[end] ? TEXTS.caveat[end] : null
+    };
+  }
+
+  // ---------------------------------------------------------------
+  // Показ: вводная → разговор → разбор.
+  // ---------------------------------------------------------------
+  var $ = function (id) { return document.getElementById(id); };
+  var intro = $('intro'), talk = $('talk'), chat = $('chat'), answersBox = $('answers'), review = $('review');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = 700;
+  var picked = [], timers = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function bubble(who, text) {
+    var p = el('p', 'bubble bubble--' + (who === 'buyer' ? 'buyer' : 'manager'));
+    p.appendChild(el('span', 'bubble__who', who === 'buyer' ? TEXTS.buyer : TEXTS.manager));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
+  // Показывает узлы по одному, потом вызывает done. Без анимации — сразу.
+  function reveal(nodes, done) {
+    if (reduce) {
+      nodes.forEach(function (n) { chat.appendChild(n); });
+      done();
+      return;
+    }
+    nodes.forEach(function (n, i) {
+      timers.push(setTimeout(function () {
+        n.classList.add('is-new');
+        chat.appendChild(n);
+        n.getBoundingClientRect();
+        n.classList.remove('is-new');
+        n.scrollIntoView({ block: 'nearest' });
+      }, i * STEP));
+    });
+    timers.push(setTimeout(done, nodes.length * STEP));
+  }
+
+  function shuffled(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function showAnswers(turn) {
+    answersBox.textContent = '';
+    answersBox.appendChild(el('p', 'answers__hint', TEXTS.hint));
+    shuffled(SCENARIO[turn].answers).forEach(function (a) {
+      var b = el('button', 'answer', a.text);
+      b.type = 'button';
+      b.addEventListener('click', function () { choose(turn, a); });
+      answersBox.appendChild(b);
+    });
+    answersBox.hidden = false;
+  }
+
+  function choose(turn, a) {
+    answersBox.hidden = true;
+    answersBox.textContent = '';
+    picked.push(a);
+    var nodes = [bubble('manager', a.text)];
+    if (a.reply) nodes.push(bubble('buyer', a.reply));
+    var next = turn + 1;
+    if (a.end || next >= SCENARIO.length) {
+      nodes.push(el('p', 'chat__end', TEXTS.chatEnd));
+      reveal(nodes, showReview);
+    } else {
+      nodes.push(bubble('buyer', SCENARIO[next].buyer));
+      reveal(nodes, function () { showAnswers(next); });
+    }
+  }
+
+  function showReview() {
+    var r = score(picked);
+    var list = $('review-list');
+    list.textContent = '';
+    r.rows.forEach(function (row) {
+      var li = el('li', 'review__row review__row--' + row.state);
+      li.appendChild(el('span', 'review__mark', row.state === 'ok' ? '✓' : row.state === 'miss' ? '✗' : '—'));
+      var body = el('p', 'review__text');
+      body.appendChild(el('span', 'review__letter', row.name));
+      body.appendChild(document.createTextNode(row.text));
+      li.appendChild(body);
+      if (row.example) li.appendChild(el('p', 'review__example', TEXTS.examplePrefix + '«' + row.example + '»'));
+      list.appendChild(li);
+    });
+    $('review-score').textContent = TEXTS.score(r.total);
+    $('review-status').textContent = TEXTS.status[r.end];
+    var cav = $('review-caveat');
+    cav.textContent = r.caveat || '';
+    cav.hidden = !r.caveat;
+    // После обрыва главная кнопка — «Пройти ещё раз», иначе — «Обсудить пилот».
+    $('restart').className = r.end === 'lost' ? 'btn' : 'btn btn--ghost';
+    $('pilot').className = r.end === 'lost' ? 'btn btn--ghost' : 'btn';
+    review.hidden = false;
+    $('review-title').focus({ preventScroll: true });
+    review.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function start() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    picked = [];
+    chat.textContent = '';
+    answersBox.hidden = true;
+    review.hidden = true;
+    intro.hidden = true;
+    talk.hidden = false;
+    reveal([bubble('buyer', SCENARIO[0].buyer)], function () { showAnswers(0); });
+  }
+
+  function restart() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    talk.hidden = true;
+    review.hidden = true;
+    intro.hidden = false;
+    window.scrollTo(0, 0);
+    $('start').focus();
+  }
+
+  $('start').addEventListener('click', start);
+  $('restart').addEventListener('click', restart);
+  $('start').hidden = false;
+  $('nojs').hidden = true;
+})();
+</script>
+</body>
+</html>

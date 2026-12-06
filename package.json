@@ -1,0 +1,12 @@
+{
+  "name": "trudny-pokupatel-mvp",
+  "private": true,
+  "description": "Демо тренажёра «Трудный покупатель»: проверки страницы",
+  "scripts": {
+    "test": "bash tests/check.sh && playwright test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
