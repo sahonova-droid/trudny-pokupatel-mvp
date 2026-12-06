@@ -49,7 +49,7 @@ test('1А: покупатель уходит, разговор обрывает�
 });
 
 // Все 19 путей. Ожидания выписаны вручную по spec.md, порядок букв в разборе: П, У, С, К.
-const STAY = 'Клиент остался';
+const STAY = 'Клиент остался и оформляет покупку';
 const COMPARE = 'Клиент ушёл с пунктами для сравнения, вы позвоните';
 const GONE = 'Клиент ушёл без пунктов для сравнения и без контакта';
 const LOST = 'Клиент ушёл, сделка потеряна';
@@ -101,7 +101,17 @@ for (const [path, total, status, caveat, marks] of PATHS) {
   });
 }
 
-const answerOrder = (page) => page.getByRole('group', { name: 'Ваш ответ' }).getByRole('button').allInnerTexts();
+test('С ✗ и преимущество только в конце: разбор говорит, что к нему вернулись поздно', async ({ page }) => {
+  const late = 'к нему вернулись только в конце';
+  await play(page, ['1В', '2А', '3Б']);
+  await expect(review(page).getByRole('listitem').nth(2)).toContainText(late);
+  await page.getByRole('button', { name: 'Пройти ещё раз' }).click();
+  await play(page, ['1В', '2В', '3В']);
+  await expect(review(page)).not.toContainText(late);
+});
+
+const answerButtons = (page) => page.getByRole('group', { name: 'Ваш ответ' }).getByRole('button');
+const answerOrder = (page) => answerButtons(page).allInnerTexts();
 
 test('«Пройти ещё раз» возвращает к вводной без перезагрузки, ответы перемешиваются заново', async ({ page }) => {
   await start(page);
@@ -114,7 +124,7 @@ test('«Пройти ещё раз» возвращает к вводной бе
     await choose(page, '1А');
     await page.getByRole('button', { name: 'Пройти ещё раз' }).click();
     await expect(page.getByText('Вы менеджер салона.')).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Разбор' })).toBeHidden();
+    await expect(review(page)).toBeHidden();
   }
   expect(await page.evaluate(() => window.__noReload)).toBe(true);
   expect(orders.size, 'порядок ответов хотя бы раз изменился').toBeGreaterThan(1);
@@ -164,7 +174,7 @@ test.describe('на телефоне 360 px', () => {
     await noHorizontalScroll(page);
     await page.getByRole('button', { name: 'Начать разговор' }).click();
     for (const key of ['1В', '2Б', '3Б']) {
-      const buttons = page.getByRole('group', { name: 'Ваш ответ' }).getByRole('button');
+      const buttons = answerButtons(page);
       await expect(buttons).toHaveCount(3);
       for (const b of await buttons.all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
       await noHorizontalScroll(page);

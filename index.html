@@ -295,7 +295,7 @@
   // ---------------------------------------------------------------
   // Подсчёт: по выбранным ответам — строки разбора, итог, финал, оговорка.
   // ---------------------------------------------------------------
-  function score(picked) {
+  function buildReview(picked) {
     var marks = {}, miss = {}, ok = {}, end = null;
     picked.forEach(function (a) {
       Object.keys(a.marks).forEach(function (k) { marks[k] = a.marks[k]; });
@@ -403,7 +403,7 @@
   }
 
   function showReview() {
-    var r = score(picked);
+    var r = buildReview(picked);
     var list = $('review-list');
     list.textContent = '';
     r.rows.forEach(function (row) {
@@ -429,9 +429,13 @@
     review.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
-  function start() {
+  function stopTimers() {
     timers.forEach(clearTimeout);
     timers = [];
+  }
+
+  function start() {
+    stopTimers();
     picked = [];
     chat.textContent = '';
     answersBox.hidden = true;
@@ -442,8 +446,7 @@
   }
 
   function restart() {
-    timers.forEach(clearTimeout);
-    timers = [];
+    stopTimers();
     talk.hidden = true;
     review.hidden = true;
     intro.hidden = false;
